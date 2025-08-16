@@ -1,0 +1,13 @@
+{
+  "name": "api-express",
+  "version": "1.0.0",
+  "description": "api buiding to learn express js",
+  "license": "ISC",
+  "author": "aks",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  }
+}
