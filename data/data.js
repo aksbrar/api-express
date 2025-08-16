@@ -1,4 +1,4 @@
-export const startups = [
+export default [
   {
     id: 0,
     name: "NextGen Dynamics",
