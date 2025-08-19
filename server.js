@@ -23,6 +23,11 @@ app.get('/api', (req, res)=> {
   res.json(filterData)
 })
 
+app.get("/api/:cateogary/:type", (req, res)=>{
+  console.log(req.params)
+  res.json()
+})
+
 
 // listen to port
 app.listen(port)
