@@ -1,7 +1,8 @@
 // imports
 import express from 'express'
 import data from './data/data.js'
-import filterTheData from './utils/filterdata.js'
+import {filterTheData} from './utils/filterdata.js'
+import {filterPathData} from './utils/filterdata.js'
 
 // port
 const port = 8000
@@ -23,9 +24,14 @@ app.get('/api', (req, res)=> {
   res.json(filterData)
 })
 
-app.get("/api/:cateogary/:type", (req, res)=>{
-  console.log(req.params)
-  res.json()
+app.get("/api/:field/:term", (req, res)=>{
+  let filterData = data
+
+  // filterdata
+  filterData = filterPathData(req.params, filterData)
+    
+  // send filtered data
+  res.json(filterData)
 })
 
 

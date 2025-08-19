@@ -1,4 +1,4 @@
-export default (query, data) => {
+export const filterTheData = (query, data) => {
   const {industry, country, continent, is_seeking_funding, has_mvp} = query
 
   if (industry) {
@@ -29,5 +29,18 @@ export default (query, data) => {
     })
   }
 
+  return data
+}
+
+export const filterPathData = (path, data) =>{
+  const {field, term} = path
+  try {
+    data = data.filter( (item) => {
+      return item[field].toLowerCase() === term.toLowerCase()
+    }
+  )
+  } catch (err) {
+    console.log(err)
+  }
   return data
 }
