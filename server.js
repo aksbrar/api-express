@@ -9,10 +9,11 @@ const port = 8000
 
 // app
 const app = express()
+const apiRouter = express.Router()
 
 // ==== handle req =====
-// get
-app.get('/api', (req, res)=> {
+// functions
+const defaultPath = (req, res)=> {
   let filterData = data
 
   // query params
@@ -22,9 +23,9 @@ app.get('/api', (req, res)=> {
   }
   
   res.json(filterData)
-})
+}
 
-app.get("/api/:field/:term", (req, res)=>{
+const specificPath = (req, res)=>{
   let filterData = data
 
   // filterdata
@@ -32,7 +33,14 @@ app.get("/api/:field/:term", (req, res)=>{
     
   // send filtered data
   res.json(filterData)
-})
+}
+
+// route
+apiRouter.get("", defaultPath)
+apiRouter.get("/:field/:term", specificPath)
+
+// use 
+app.use("/api" , apiRouter)
 
 
 // listen to port
